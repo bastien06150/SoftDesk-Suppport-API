@@ -16,10 +16,11 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.permissions import AllowAny
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 
 class HealthView(APIView):
@@ -31,5 +32,13 @@ class HealthView(APIView):
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/health/", HealthView.as_view()),
+    path("api/", include("users.urls")),
+]
+
+urlpatterns += [
+    path("api/auth/login/", TokenObtainPairView.as_view()),
+    path("api/auth/refresh/", TokenRefreshView.as_view()),
+    path("api/", include("projects.urls")),
+    path("api/", include("issues.urls")),
+    path("api/", include("comments.urls")),
 ]
